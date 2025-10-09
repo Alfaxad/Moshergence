@@ -1,8 +1,9 @@
-# MOSH: Modelling Self-Propelled Humans
+# MOSH: Modelling Organized Self-Propelled Humans
 
 **An Enhanced Agent-Based Simulation of Crowd Dynamics at Heavy Metal Concerts**
 
 ## Live demo: [https://alfaxad.com/mosh.html](https://alfaxad.com/mosh.html)
+
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5\&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
@@ -14,12 +15,15 @@
 *2025*
 
 
+Video: https://www.youtube.com/watch?v=BTzI8WfIYSI
+
+
 
 ---
 
 ## Overview
 
-MOSH (Modelling Self-Propelled Humans) is an advanced agent-based simulation that models emergent crowd dynamics at heavy metal concerts. Building upon the groundbreaking MASHer (Mobile Active Simulated Humanoid) framework by Silverberg et al. (2013), MOSH introduces sophisticated social agent behaviors including:
+MOSH (Modelling Organized Self-Propelled Humans) is an advanced agent-based simulation that models emergent crowd dynamics at heavy metal concerts. Building upon the groundbreaking MASHer (Mobile Active Simulated Humanoid) framework by Silverberg et al. (2013), MOSH introduces sophisticated social agent behaviors including:
 
 * **Individual personality traits** (aggression, shyness, assertiveness, mobility)
 * **Dynamic stamina and exhaustion systems**
@@ -314,7 +318,7 @@ If you use this work in your research, please cite:
 ```bibtex
 @software{fink2025mosh,
   author = {Fink, Felix and Eyembe, Alfaxad},
-  title = {MOSH: Modelling Self-Propelled Humans},
+  title = {MOSH: Modelling Organized Self-Propelled Humans},
   year = {2025},
   url = {https://alfaxad.com/mosh.html},
   note = {Agent-based simulation of crowd dynamics at heavy metal concerts}
