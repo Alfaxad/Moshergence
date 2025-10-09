@@ -50,7 +50,7 @@
     }
 
     .authors {
-      font-size: 16px;
+      font-size: 14px;
       color: #F0EEE6;
       margin-top: 20px;
       opacity: 0.8;
@@ -395,6 +395,109 @@
       <p class="authors">Felix Fink and Alfaxad Eyembe</p>
     </header>
 
+    <!-- MOSH SIMULATION -->
+    <section id="mosh-simulation">
+      <h2>MOSH Simulation (2025)</h2>
+      
+      <div class="sim-container">
+        <div class="sim-header">
+          <div class="sim-title">Interactive Simulation</div>
+          <div class="controls">
+            <button id="newPlayBtn" class="btn-primary">Start</button>
+            <button id="newResetBtn" class="btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <canvas id="newCanvas" width="800" height="600"></canvas>
+        <canvas id="newGraph" width="800" height="80" style="margin-top: 10px;"></canvas>
+
+        <div id="newSettings" style="margin-top: 20px; width: 100%; max-width: 800px;">
+          <div class="old-sim-controls" style="width: 100%; max-width: 800px;">
+            <div class="control-group">
+              <label>Agents: <span id="newNumAgentsVal">200</span></label>
+              <input type="range" id="newNumAgents" min="50" max="2000" value="200">
+            </div>
+            <div class="control-group">
+              <label>Mosher Percentage: <span id="newMosherPercentageVal">15%</span></label>
+              <input type="range" id="newMosherPercentage" min="0" max="1" step="0.01" value="0.15">
+            </div>
+            <div class="control-group">
+              <label>Stage Attraction: <span id="newStageAttractionVal">0.30</span></label>
+              <input type="range" id="newStageAttraction" min="0" max="1" step="0.05" value="0.3">
+            </div>
+            <div class="control-group">
+              <label>Density Avoidance: <span id="newDensityAvoidanceVal">0.40</span></label>
+              <input type="range" id="newDensityAvoidance" min="0" max="1" step="0.05" value="0.4">
+            </div>
+            <div class="control-group">
+              <label>Mosh Attraction: <span id="newMoshAttractionVal">0.60</span></label>
+              <input type="range" id="newMoshAttraction" min="0" max="1" step="0.05" value="0.6">
+            </div>
+            <div class="control-group">
+              <label>Personal Space: <span id="newPersonalSpaceVal">15</span></label>
+              <input type="range" id="newPersonalSpace" min="5" max="30" value="15">
+            </div>
+            <div class="control-group">
+              <label>Conversion Rate: <span id="newConversionRateVal">2.0</span></label>
+              <input type="range" id="newConversionRate" min="0" max="0.01" step="0.0005" value="0.002">
+            </div>
+          </div>
+        </div>
+
+        <div class="stats" id="newStats">
+          <div class="stat-item">
+            <div class="stat-label">Active Moshers</div>
+            <div class="stat-value" id="newActiveMoshers">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Resting</div>
+            <div class="stat-value" id="newResting">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Listeners</div>
+            <div class="stat-value" id="newListeners">0</div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: #ff3366;"></div>
+            <span>Moshers (energetic, slam-seeking, seek other moshers)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #4488ff;"></div>
+            <span>Listeners (stage-seeking, mosh-avoiding)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #00ff00; opacity: 0.5;"></div>
+            <span>Tireless / Satisfied</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #ffaa00; opacity: 0.5;"></div>
+            <span>Exhausted</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #ffff00; width: 12px; height: 12px;"></div>
+            <span>Initiator (yellow dot)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #ff0000; opacity: 0.2; border-radius: 0;"></div>
+            <span>Physical barrier (agents cannot pass)</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>Observational Notes</h3>
+      <p>
+        Watch how the MOSH simulation exhibits emergent behaviors: moshers spontaneously form pits with stronger cohesion and alignment than MASHer, 
+        listeners defend good spots near the stage, exhausted moshers retreat to rest, and circle pits organize with coordinated rotation. 
+        The physical barrier below the stage prevents agents from entering restricted areas. Non-convertible listeners (low aggression + high shyness) 
+        actively flee from the mosh pit center and exhibit 2.5× stronger avoidance. These patterns emerge naturally from agent interactions without 
+        explicit programming of collective behaviors. The angular momentum graph below tracks the rotational dynamics of the mosh pit, with sustained 
+        non-zero values indicating stable circle pit formation.
+      </p>
+    </section>
+
     <!-- INTRODUCTION -->
     <section id="introduction">
       <h2>Introduction</h2>
@@ -501,9 +604,9 @@
 
       <h3>MOSH Model Equations (2025)</h3>
       <p>
-        The MOSH model extends MASHer with additional social forces and individual agent properties. Each agent <em>i</em> has 
-        personality traits (aggression a<sub>i</sub>, shyness s<sub>i</sub>, assertiveness α<sub>i</sub>, mobility m<sub>i</sub>), 
-        stamina σ<sub>i</sub>, exhaustion e<sub>i</sub>, and spot satisfaction S<sub>i</sub> (for listeners).
+        The MOSH model extends MASHer with additional social forces and individual agent properties. Each agent i has 
+        personality traits (aggression a_i, shyness s_i, assertiveness α_i, mobility m_i), 
+        stamina σ_i, exhaustion e_i, and spot satisfaction S_i (for listeners).
       </p>
 
       <div class="equation-box">
@@ -638,9 +741,9 @@
 
       <h3>Computational Notes</h3>
       <p>
-        Both models use cell-based neighbor lists with perception radius R<sub>cell</sub> = 2r<sub>0</sub> (MASHer) or 
+        Both models use cell-based neighbor lists with perception radius R_cell = 2r_0 (MASHer) or 
         3 × personalSpace (MOSH) for computational efficiency. Integration uses Δt = 0.1 with velocity Verlet scheme. 
-        MOSH adds O(N) complexity per frame for satisfaction evaluation and O(N<sup>2</sup>) worst-case for enhanced social forces, 
+        MOSH adds O(N) complexity per frame for satisfaction evaluation and O(N^2) worst-case for enhanced social forces, 
         though spatial partitioning reduces practical complexity to O(N log N).
       </p>
     </section>
@@ -1631,16 +1734,16 @@
         settings.style.display = settings.style.display === 'none' ? 'block' : 'none';
       });
 
-      ['newNumAgents', 'newMosherPercentage', 'newStageAttraction', 'newMoshAttraction', 'newConversionRate'].forEach(id => {
+      ['newNumAgents', 'newMosherPercentage', 'newStageAttraction', 'newDensityAvoidance', 'newMoshAttraction', 'newPersonalSpace', 'newConversionRate'].forEach(id => {
         document.getElementById(id).addEventListener('input', (e) => {
           const value = parseFloat(e.target.value);
           const key = id.replace('new', '').charAt(0).toLowerCase() + id.replace('new', '').slice(1);
-          config[key] = key === 'numAgents' ? parseInt(value) : value;
+          config[key] = (key === 'numAgents' || key === 'personalSpace') ? parseInt(value) : value;
           
           let displayValue = value;
           if (key === 'conversionRate') displayValue = (value * 1000).toFixed(1);
           else if (key === 'mosherPercentage') displayValue = (value * 100).toFixed(0) + '%';
-          else if (key === 'numAgents') displayValue = value;
+          else if (key === 'numAgents' || key === 'personalSpace') displayValue = value;
           else displayValue = value.toFixed(2);
           
           document.getElementById(id + 'Val').textContent = displayValue;
