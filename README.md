@@ -2,6 +2,8 @@
 
 **An Enhanced Agent-Based Simulation of Crowd Dynamics at Heavy Metal Concerts**
 
+## Live demo: [https://alfaxad.com/mosh.html](https://alfaxad.com/mosh.html)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5\&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript\&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
@@ -11,22 +13,7 @@
 **Felix Fink** and **Alfaxad Eyembe**
 *2025*
 
----
 
-## Table of Contents
-
-* [Overview](#overview)
-* [Background](#background)
-* [Key Features](#key-features)
-* [Live Demo](#live-demo)
-* [Usage](#usage)
-* [Technical Details](#technical-details)
-* [MOSH vs MASHer Comparison](#mosh-vs-masher-comparison)
-* [Mathematical Framework](#mathematical-framework)
-* [Results](#results)
-* [Future Work](#future-work)
-* [Citation](#citation)
-* [Acknowledgments](#acknowledgments)
 
 ---
 
@@ -111,11 +98,7 @@ Our extension addresses these limitations by:
 * Speed preferences
 * Fraction of active agents
 
----
 
-## Live Demo
-
-Live demo: [https://alfaxad.com/mosh.html](https://alfaxad.com/mosh.html)
 
 ---
 
@@ -201,14 +184,7 @@ mosh.html (single-file application)
 * **Memory**: ~2MB RAM for 500 agents
 * **Integration**: Velocity Verlet with Δt = 0.1
 
-### Browser Compatibility
 
-| Browser | Version | Status          |
-| ------- | ------- | --------------- |
-| Chrome  | 90+     | Fully supported |
-| Firefox | 88+     | Fully supported |
-| Safari  | 14+     | Fully supported |
-| Edge    | 90+     | Fully supported |
 
 ---
 
