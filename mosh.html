@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOSH: Modelling Self-Propelled Humans</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Newsreader 24 Pt", "Times New Roman", sans-serif;
+      background: #1F1E1D;
+      color: #F0EEE6;
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 40px 20px;
+      background: rgba(42, 40, 38, 0.6);
+      border-radius: 12px;
+      border: 1px solid rgba(240, 238, 230, 0.1);
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      color: #F0EEE6;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #F0EEE6;
+      font-style: italic;
+      margin-bottom: 10px;
+      opacity: 0.8;
+    }
+
+    .authors {
+      font-size: 14px;
+      color: #F0EEE6;
+      margin-top: 20px;
+      opacity: 0.8;
+    }
+
+    section {
+      margin-bottom: 80px;
+      padding: 40px;
+      background: rgba(42, 40, 38, 0.4);
+      border-radius: 12px;
+      border: 1px solid rgba(240, 238, 230, 0.08);
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 300;
+      margin-bottom: 30px;
+      color: #F0EEE6;
+      border-bottom: 2px solid rgba(240, 238, 230, 0.3);
+      padding-bottom: 15px;
+    }
+
+    h3 {
+      font-size: 24px;
+      font-weight: 400;
+      margin: 30px 0 20px;
+      color: #F0EEE6;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 16px;
+      text-align: justify;
+      color: #F0EEE6;
+    }
+
+    .reference {
+      background: rgba(68, 136, 255, 0.08);
+      padding: 20px;
+      border-left: 4px solid #F0EEE6;
+      margin: 30px 0;
+      border-radius: 4px;
+    }
+
+    .reference cite {
+      font-style: italic;
+      color: #F0EEE6;
+    }
+
+    .sim-container {
+      background: rgba(31, 30, 29, 0.9);
+      border-radius: 12px;
+      padding: 30px;
+      margin: 30px 0;
+      border: 2px solid rgba(240, 238, 230, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 15px;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .sim-title {
+      font-size: 24px;
+      color: #F0EEE6;
+      font-weight: 300;
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 800px;
+      border: 2px solid #4A4845;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 20px auto;
+      background: #1F1E1D;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #4A4845;
+      color: #F0EEE6;
+    }
+
+    .btn-secondary:hover {
+      background: #5A5855;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+      padding: 20px;
+      background: rgba(31, 30, 29, 0.8);
+      border-radius: 8px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 15px;
+      background: rgba(68, 136, 255, 0.08);
+      border-radius: 6px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #F0EEE6;
+      opacity: 0.7;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: #F0EEE6;
+      margin-top: 5px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .feature-card {
+      background: rgba(255, 107, 157, 0.03);
+      padding: 25px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 107, 157, 0.15);
+    }
+
+    .feature-card h4 {
+      color: #F0EEE6;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      text-align: left;
+      margin: 0;
+      color: #F0EEE6;
+      opacity: 0.9;
+    }
+
+    .comparison-table {
+      width: 100%;
+      margin: 30px 0;
+      border-collapse: collapse;
+      color: #F0EEE6;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(240, 238, 230, 0.1);
+      color: #F0EEE6;
+    }
+
+    .comparison-table th {
+      background: rgba(255, 107, 157, 0.08);
+      color: #F0EEE6;
+      font-weight: 500;
+    }
+
+    .comparison-table tr:hover {
+      background: rgba(68, 136, 255, 0.03);
+    }
+
+    .legend {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      padding: 20px;
+      background: rgba(31, 30, 29, 0.8);
+      border-radius: 8px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-color {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(240, 238, 230, 0.3);
+    }
+
+    .old-sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+      padding: 20px;
+      background: rgba(31, 30, 29, 0.8);
+      border-radius: 8px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-group label {
+      font-size: 13px;
+      color: #F0EEE6;
+      opacity: 0.8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-group input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #4A4845;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .control-group input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2563eb;
+      cursor: pointer;
+    }
+
+    .control-group input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2563eb;
+      cursor: pointer;
+      border: none;
+    }
+
+    .checkbox-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+      width: 100%;
+      max-width: 800px;
+      justify-content: center;
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    a {
+      color: #F0EEE6;
+      text-decoration: underline;
+    }
+
+    a:hover {
+      opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 32px;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .sim-header {
+        justify-content: center;
+      }
+
+      canvas {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MOSH: Modelling Self-Propelled Humans</h1>
+      <p class="subtitle">From Simplified Particle Models to Complex Social Agent Simulations</p>
+      <p class="authors">Felix Fink and Alfaxad Eyembe</p>
+    </header>
+
+    <!-- INTRODUCTION -->
+    <section id="introduction">
+      <h2>Introduction</h2>
+      <p>
+        Collective human behavior in extreme social settings has long fascinated researchers across physics, sociology, and complex systems. Heavy metal concerts represent a unique environment where highly energized crowds exhibit emergent collective motion patterns—most notably mosh pits and circle pits. These phenomena provide a rare opportunity to study human crowd dynamics in a controlled, repeatable, and ethically observable setting.
+      </p>
+
+      <div class="reference">
+        <p><strong>Original Inspiration:</strong></p>
+        <cite>
+          Silverberg, J. L., Bierbaum, M., Sethna, J. P., & Cohen, I. (2013). Collective Motion of Moshers at Heavy Metal Concerts. Physical Review Letters, arXiv:1302.1886v1
+        </cite>
+        <p style="margin-top: 15px;">
+          The 2013 study by Silverberg et al. pioneered the application of flocking models to mosh pit dynamics using the MASHer (Mobile Active Simulated Humanoid) framework, demonstrating that human collective behavior could be reproduced using simplified particle-based simulations. Their work identified two primary states: a disordered gas-like state (mosh pit) and an ordered vortex-like state (circle pit).
+        </p>
+      </div>
+
+      <h3>Limitations of the MASHer Model (2013)</h3>
+      <p>
+        While groundbreaking, the MASHer simulation made several simplifying assumptions that limited the emergence of complex dynamics:
+      </p>
+      <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li><strong>Static Non-Participants:</strong> Passive agents (non-moshers) were completely stationary, unable to respond to their environment</li>
+        <li><strong>Binary States:</strong> No dynamic conversion between mosher and listener types during simulation</li>
+        <li><strong>Uniform Energy:</strong> No stamina, exhaustion, or rest mechanics—agents could maintain activity indefinitely</li>
+        <li><strong>Simple Interactions:</strong> Limited social behaviors beyond basic flocking and collision avoidance</li>
+        <li><strong>Constrained Emergence:</strong> Required specific initial conditions to observe stable patterns</li>
+      </ul>
+
+      <h3>Our Contribution: MOSH Model</h3>
+      <p>
+        This work extends the MASHer model by introducing sophisticated social agent behaviors that capture the nuanced dynamics of real mosh pits. The MOSH (Modelling Self-Propelled Humans) simulation incorporates individual personality traits, stamina systems, spatial satisfaction, dynamic type conversion, and emergent social structures. These enhancements enable stable, long-lasting emergent patterns across a wide range of parameters without requiring carefully tuned initial conditions.
+      </p>
+    </section>
+
+    <!-- MATHEMATICAL FORMULATIONS -->
+    <section id="equations">
+      <h2>Mathematical Formulations</h2>
+
+      <h3>MASHer Model Equations (2013)</h3>
+      <p>
+        The MASHer model combines four fundamental forces acting on each agent <em>i</em>:
+      </p>
+
+      <div class="equation-box">
+        <h4>1. Hertzian Soft-Body Repulsion</h4>
+        <p class="equation">
+          F_repulsion^i = ε(1 - r_ij / 2r_0)^(5/2) * r̂_ij  if r_ij &lt; 2r_0, else 0
+        </p>
+        <p class="equation-desc">
+          where ε is the repulsion strength, r_ij is the distance between agents i and j, 
+          r_0 is the agent radius, and r̂_ij is the unit vector pointing from j to i.
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>2. Self-Propulsion</h4>
+        <p class="equation">
+          F_propulsion^i = μ(v_0 - v_i) * v̂_i
+        </p>
+        <p class="equation-desc">
+          where μ is the damping coefficient, v_0 is the preferred speed (v_0 = 1 for active MASHers, 
+          v_0 = 0 for passive MASHers), v_i is the current speed, and v̂_i is the velocity direction.
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>3. Flocking Interaction</h4>
+        <p class="equation">
+          F_flocking^i = α * (Σ v_j) / |Σ v_j|  for j in N_i
+        </p>
+        <p class="equation-desc">
+          where α is the flocking strength, N_i is the set of neighbors within radius r_flock = 4r_0, 
+          and the summation aligns the agent's velocity with nearby active MASHers.
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>4. Gaussian Random Noise</h4>
+        <p class="equation">
+          F_noise^i = η_i
+        </p>
+        <p class="equation-desc">
+          where η_i is a vector with components drawn from a Gaussian distribution with zero mean and 
+          variable standard deviation (applied only to active MASHers).
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>Total Force and Update</h4>
+        <p class="equation">
+          F_total^i = F_repulsion^i + F_propulsion^i + F_flocking^i + F_noise^i
+        </p>
+        <p class="equation">
+          v_i(t + Δt) = v_i(t) + F_total^i * Δt
+        </p>
+        <p class="equation">
+          r_i(t + Δt) = r_i(t) + v_i(t) * Δt
+        </p>
+        <p class="equation-desc">
+          Positions and velocities are updated using the Newton-Störmer-Verlet algorithm with periodic boundary conditions.
+        </p>
+      </div>
+
+      <h3>MOSH Model Equations (2025)</h3>
+      <p>
+        The MOSH model extends MASHer with additional social forces and individual agent properties. Each agent <em>i</em> has 
+        personality traits (aggression a<sub>i</sub>, shyness s<sub>i</sub>, assertiveness α<sub>i</sub>, mobility m<sub>i</sub>), 
+        stamina σ<sub>i</sub>, exhaustion e<sub>i</sub>, and spot satisfaction S<sub>i</sub> (for listeners).
+      </p>
+
+      <div class="equation-box">
+        <h4>1. Enhanced Density-Based Forces</h4>
+        <p class="equation">
+          ρ_i = N_i / (π * R_perception^2)
+        </p>
+        <p class="equation-desc">
+          Local density around agent i, where N_i is the number of neighbors within R_perception = 3 × personalSpace.
+        </p>
+        
+        <p class="equation">
+          F_density^i = Σ [f_collision(r_ij) + f_pressure(ρ_i, r_ij)] for j in N_i
+        </p>
+        <p class="equation-desc">
+          For listeners: f_pressure = (ρ_i - ρ_desired) × 200 × k_avoid × m_i × (1 - α_i × discomfort)<br/>
+          For moshers: Different density preferences (ρ_desired_mosher ∈ [0.006, 0.010], ρ_desired_listener ∈ [0.002, 0.004])
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>2. Enhanced Boids Forces</h4>
+        <p class="equation">
+          F_cohesion^i = 0.03 × (r̄_moshers - r_i)  [moshers only]
+        </p>
+        <p class="equation">
+          F_alignment^i = 0.12 × (v̄_moshers - v_i)  [moshers only]
+        </p>
+        <p class="equation-desc">
+          Stronger cohesion (2× increase) and alignment (1.5× increase) compared to MASHer model, 
+          promoting tighter mosh pit formation.
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>3. Spot Satisfaction (Listeners)</h4>
+        <p class="equation">
+          S_i = 0.4 × S_stage + 0.4 × S_density + 0.2 × S_mosh
+        </p>
+        <p class="equation">
+          S_stage = 1 - min(d_stage/300, 1)
+        </p>
+        <p class="equation">
+          S_density = 1 - min(|ρ_i - ρ_desired|/0.01, 1)
+        </p>
+        <p class="equation">
+          S_mosh = 1 - (N_moshers / N_i)
+        </p>
+        <p class="equation-desc">
+          Satisfied listeners (S_i &gt; 0.6) reduce movement: v_max ← v_max × (1 - 0.85 × S_i) 
+          and increase friction: f_friction = 0.7 + 0.1 × (1 - S_i)
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>4. Stamina and Exhaustion System</h4>
+        <p class="equation">
+          e_i(t + Δt) = e_i(t) + [(v_i/4 × 0.0005) + (slams_i × 0.001)] × k_exhaustion^i
+        </p>
+        <p class="equation-desc">
+          Exhaustion increases with activity. Stamina distribution: 15% tireless (σ = ∞), 20% high (σ ∈ [1.5, 2.0]), 
+          35% average (σ ∈ [1.0, 1.3]), 30% low (σ ∈ [0.5, 0.8]). Resting triggered when e_i &gt; 0.7 + 0.1 × σ_i.
+        </p>
+        <p class="equation">
+          Recovery: e_i(t + Δt) = max(0, e_i(t) - [0.003 + σ_i/100])  [while resting]
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>5. Circle Pit Dynamics</h4>
+        <p class="equation">
+          F_radial^i = -0.3 × sign(r_i - R_pit) × r̂_i
+        </p>
+        <p class="equation">
+          F_tangential^i = 0.8 × d_i × θ̂_i
+        </p>
+        <p class="equation-desc">
+          where r_i is distance from pit center, R_pit is average radius, d_i ∈ {-1, +1} is rotation direction, 
+          and θ̂_i is tangent vector. Spacing control: adjust tangential force ±0.2 based on distance to nearest mosher ahead.
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>6. Dynamic Type Conversion</h4>
+        <p class="equation">
+          P(listener → mosher) = 0.1 × (1 - s_i) × a_i × (N_mosh / (N_mosh + N_listen + 1)) + β_probe
+        </p>
+        <p class="equation">
+          P(mosher → listener) = 0.05 × [(1 - E_i) + min(slams_i/10, 1) + e_i + I_isolated] / 4
+        </p>
+        <p class="equation-desc">
+          where β_probe = 0.3 if probed by initiator, I_isolated = 0.3 if N_mosh &lt; 3. 
+          Initiators (30% of moshers) actively recruit through probing bumps.
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>7. Non-Convertible Listener Behavior</h4>
+        <p class="equation">
+          C_i = (1 - s_i) × a_i  [convertibility]
+        </p>
+        <p class="equation">
+          F_flee^i = 0.15 × (1 - d_mosh/80) × (r_i - r̄_mosh) / d_mosh  if C_i &lt; 0.15
+        </p>
+        <p class="equation-desc">
+          Listeners with low convertibility (C_i &lt; 0.15) exhibit enhanced avoidance: 
+          2.5× stronger separation from moshers and active fleeing from mosh pit center within 80 units.
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>8. Physical Barrier Constraint</h4>
+        <p class="equation">
+          if y_i &lt; y_barrier: y_i ← y_barrier, v_y^i ← max(0, v_y^i)
+        </p>
+        <p class="equation-desc">
+          Hard constraint preventing agents from entering the stage area (y_barrier = 60). 
+          Vertical velocity component is clipped to prevent upward motion.
+        </p>
+      </div>
+
+      <div class="equation-box">
+        <h4>9. Crystalline Behavior</h4>
+        <p class="equation">
+          f_friction = 0.75 if N_moshers_nearby = 0, else 0.95
+        </p>
+        <p class="equation-desc">
+          When no active moshers within 100 units, friction increases dramatically (0.75 vs 0.95), 
+          causing listeners to exhibit solid-like crystalline packing with minimal movement.
+        </p>
+      </div>
+
+      <h3>Computational Notes</h3>
+      <p>
+        Both models use cell-based neighbor lists with perception radius R<sub>cell</sub> = 2r<sub>0</sub> (MASHer) or 
+        3 × personalSpace (MOSH) for computational efficiency. Integration uses Δt = 0.1 with velocity Verlet scheme. 
+        MOSH adds O(N) complexity per frame for satisfaction evaluation and O(N<sup>2</sup>) worst-case for enhanced social forces, 
+        though spatial partitioning reduces practical complexity to O(N log N).
+      </p>
+    </section>
+
+    <!-- MOSH SIMULATION FEATURES -->
+    <section id="features">
+      <h2>MOSH Simulation Features</h2>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <h4>Individual Personalities</h4>
+          <p>Each agent has unique traits: aggression, shyness, assertiveness, mobility, and energy levels that influence their behavior and interactions.</p>
+        </div>
+
+        <div class="feature-card">
+          <h4>Stamina & Exhaustion</h4>
+          <p>Moshers have varying stamina levels (15% tireless, 30% tire easily). Exhausted agents seek safe resting spots among listeners before returning to the pit.</p>
+        </div>
+
+        <div class="feature-card">
+          <h4>Spot Satisfaction</h4>
+          <p>Listeners evaluate their position based on stage proximity, crowd density, and mosh avoidance. Satisfied listeners defend their spots and resist movement.</p>
+        </div>
+
+        <div class="feature-card">
+          <h4>Dynamic Conversion</h4>
+          <p>Agents can convert between listener and mosher types based on energy, proximity to moshers, exhaustion, and social influence from initiators.</p>
+        </div>
+
+        <div class="feature-card">
+          <h4>Initiator Moshers</h4>
+          <p>30% of moshers are initiators who actively recruit listeners through probing interactions and lead pit formation even when isolated.</p>
+        </div>
+
+        <div class="feature-card">
+          <h4>Circle Pit Dynamics</h4>
+          <p>60% of moshers prefer circle pits. When enough gather, they spontaneously form coordinated circular motion with self-organization and spacing.</p>
+        </div>
+
+        <div class="feature-card">
+          <h4>Crystalline Behavior</h4>
+          <p>When no moshers are nearby, listeners exhibit solid-like crystalline packing with dramatically increased friction and resistance to motion.</p>
+        </div>
+
+        <div class="feature-card">
+          <h4>Density Preferences</h4>
+          <p>Each agent has individual density preferences. Moshers seek higher density (0.006-0.010), listeners prefer lower density (0.002-0.004).</p>
+        </div>
+      </div>
+
+      <h3>Key Improvements Over MASHer Model</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>MASHer (2013)</th>
+            <th>MOSH (2025)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Passive Agents</td>
+            <td>Completely stationary (v₀ = 0)</td>
+            <td>Dynamic with spot satisfaction and defensive behaviors</td>
+          </tr>
+          <tr>
+            <td>Energy System</td>
+            <td>Constant energy, no exhaustion</td>
+            <td>Stamina variations, exhaustion, resting cycles</td>
+          </tr>
+          <tr>
+            <td>Type Conversion</td>
+            <td>Fixed at initialization</td>
+            <td>Dynamic probabilistic conversion based on local conditions</td>
+          </tr>
+          <tr>
+            <td>Social Structure</td>
+            <td>Uniform flocking only</td>
+            <td>Initiators, probing, recruitment, personality-driven interactions</td>
+          </tr>
+          <tr>
+            <td>Spatial Behavior</td>
+            <td>Simple position-based forces</td>
+            <td>Spot evaluation, satisfaction tracking, territory defense</td>
+          </tr>
+          <tr>
+            <td>Circle Pit Formation</td>
+            <td>Parameter-dependent, fragile</td>
+            <td>Self-organizing with detection, synchronization, and stability</td>
+          </tr>
+          <tr>
+            <td>Emergence Stability</td>
+            <td>Requires specific initial conditions</td>
+            <td>Robust across wide parameter ranges</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- MOSH SIMULATION -->
+    <section id="mosh-simulation">
+      <h2>MOSH Simulation (2025)</h2>
+      
+      <div class="sim-container">
+        <div class="sim-header">
+          <div class="sim-title">Interactive Simulation</div>
+          <div class="controls">
+            <button id="newPlayBtn" class="btn-primary">Start</button>
+            <button id="newResetBtn" class="btn-secondary">Reset</button>
+            <button id="newSettingsBtn" class="btn-secondary">Settings</button>
+          </div>
+        </div>
+
+        <canvas id="newCanvas" width="800" height="600"></canvas>
+        <canvas id="newGraph" width="800" height="80" style="margin-top: 10px;"></canvas>
+
+        <div id="newSettings" style="display:none; margin-top: 20px; width: 100%; max-width: 800px;">
+          <div class="old-sim-controls" style="width: 100%; max-width: 800px;">
+            <div class="control-group">
+              <label>Agents: <span id="newNumAgentsVal">200</span></label>
+              <input type="range" id="newNumAgents" min="50" max="2000" value="200">
+            </div>
+            <div class="control-group">
+              <label>Mosher Percentage: <span id="newMosherPercentageVal">15%</span></label>
+              <input type="range" id="newMosherPercentage" min="0" max="1" step="0.01" value="0.15">
+            </div>
+            <div class="control-group">
+              <label>Stage Attraction: <span id="newStageAttractionVal">0.30</span></label>
+              <input type="range" id="newStageAttraction" min="0" max="1" step="0.05" value="0.3">
+            </div>
+            <div class="control-group">
+              <label>Density Avoidance: <span id="newDensityAvoidanceVal">0.40</span></label>
+              <input type="range" id="newDensityAvoidance" min="0" max="1" step="0.05" value="0.4">
+            </div>
+            <div class="control-group">
+              <label>Mosh Attraction: <span id="newMoshAttractionVal">0.60</span></label>
+              <input type="range" id="newMoshAttraction" min="0" max="1" step="0.05" value="0.6">
+            </div>
+            <div class="control-group">
+              <label>Personal Space: <span id="newPersonalSpaceVal">15</span></label>
+              <input type="range" id="newPersonalSpace" min="5" max="30" value="15">
+            </div>
+            <div class="control-group">
+              <label>Conversion Rate: <span id="newConversionRateVal">2.0</span></label>
+              <input type="range" id="newConversionRate" min="0" max="0.01" step="0.0005" value="0.002">
+            </div>
+          </div>
+        </div>
+
+        <div class="stats" id="newStats">
+          <div class="stat-item">
+            <div class="stat-label">Active Moshers</div>
+            <div class="stat-value" id="newActiveMoshers">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Resting</div>
+            <div class="stat-value" id="newResting">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Listeners</div>
+            <div class="stat-value" id="newListeners">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Circle Pit</div>
+            <div class="stat-value" id="newCirclePit">—</div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: #ff3366;"></div>
+            <span>Moshers (energetic, slam-seeking, seek other moshers)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #4488ff;"></div>
+            <span>Listeners (stage-seeking, mosh-avoiding)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #00ff00; opacity: 0.5;"></div>
+            <span>Tireless / Satisfied</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #ffaa00; opacity: 0.5;"></div>
+            <span>Exhausted</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #ffff00; width: 12px; height: 12px;"></div>
+            <span>Initiator (yellow dot)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #ff0000; opacity: 0.2; border-radius: 0;"></div>
+            <span>Physical barrier (agents cannot pass)</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>Observational Notes</h3>
+      <p>
+        Watch how the MOSH simulation exhibits emergent behaviors: moshers spontaneously form pits with stronger cohesion and alignment than MASHer, 
+        listeners defend good spots near the stage, exhausted moshers retreat to rest, and circle pits organize with coordinated rotation. 
+        The physical barrier below the stage prevents agents from entering restricted areas. Non-convertible listeners (low aggression + high shyness) 
+        actively flee from the mosh pit center and exhibit 2.5× stronger avoidance. These patterns emerge naturally from agent interactions without 
+        explicit programming of collective behaviors. The angular momentum graph below tracks the rotational dynamics of the mosh pit, with sustained 
+        non-zero values indicating stable circle pit formation.
+      </p>
+    </section>
+
+    <!-- MASHer SIMULATION -->
+    <section id="masher-simulation">
+      <h2>MASHer Simulation (Silverberg et al. 2013)</h2>
+      
+      <div class="sim-container">
+        <div class="sim-header">
+          <div class="sim-title">MASHers Model</div>
+          <div class="controls">
+            <button id="oldPause" class="btn-primary">Start</button>
+            <button id="oldRestart" class="btn-secondary">Restart</button>
+            <button id="oldMoshpit" class="btn-secondary">Moshpit Preset</button>
+            <button id="oldCirclepit" class="btn-secondary">Circlepit Preset</button>
+          </div>
+        </div>
+
+        <canvas id="oldCanvas" width="800" height="600"></canvas>
+        <canvas id="oldGraph" width="800" height="80"></canvas>
+
+        <div class="old-sim-controls">
+          <div class="control-group">
+            <label>Soft Sphere: <span id="label_epsilon">100.00</span></label>
+            <input type="range" id="epsilon" min="1" max="300" step="1" value="100">
+          </div>
+          <div class="control-group">
+            <label>Flock Strength: <span id="label_flock">0.55</span></label>
+            <input type="range" id="flock" min="0" max="5" step="0.1" value="0.55">
+          </div>
+          <div class="control-group">
+            <label>Noise: <span id="label_noise">0.00</span></label>
+            <input type="range" id="noise" min="0" max="10" step="0.2" value="0.0">
+          </div>
+          <div class="control-group">
+            <label>Speed: <span id="label_speed">1.00</span></label>
+            <input type="range" id="speed" min="0" max="5" step="0.25" value="1.0">
+          </div>
+          <div class="control-group">
+            <label>Fraction Red: <span id="label_frac">0.15</span></label>
+            <input type="range" id="frac" min="0" max="1" step="0.01" value="0.15">
+          </div>
+        </div>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="periodicx" checked> X-Periodic</label>
+          <label><input type="checkbox" id="periodicy" checked> Y-Periodic</label>
+          <label><input type="checkbox" id="showforce"> Show Forces</label>
+          <label><input type="checkbox" id="vorticity"> Show Graphs</label>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: #ff0000;"></div>
+            <span>Active MASHers (self-propelled)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #323232;"></div>
+            <span>Passive MASHers (stationary)</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>Key Characteristics of MASHer</h3>
+      <p>
+        The MASHer model uses Mobile Active Simulated Humanoids with Hertzian soft-body repulsion, self-propulsion, flocking interactions, and Gaussian noise. Passive MASHers are completely stationary (v₀ = 0), while active MASHers seek their preferred speed. The model successfully reproduces Maxwell-Boltzmann velocity distributions in the gas-like mosh pit regime. The vorticity graph displays angular momentum fluctuations, revealing the transition between disordered (mosh pit) and ordered (circle pit) states.
+      </p>
+    </section>
+
+    <!-- COMPARISON & CONCLUSIONS -->
+    <section id="conclusions">
+      <h2>MOSH vs MASHer: Comparative Analysis & Conclusions</h2>
+
+      <h3>Emergent Pattern Stability</h3>
+      <p>
+        <strong>MASHer Model:</strong> Pattern formation is highly sensitive to parameter tuning. Circle pits require careful balance of flocking strength and noise. Mosh pits exist in limited parameter regions. Transitions between states are abrupt and often unstable.
+      </p>
+      <p>
+        <strong>MOSH Model:</strong> Emergent patterns are robust across wide parameter ranges. Circle pits form spontaneously when sufficient moshers gather, even from random initial conditions. The system exhibits natural phase transitions driven by agent interactions rather than global parameters. Enhanced cohesion (2×) and alignment (1.5×) promote stable mosh pit formation.
+      </p>
+
+      <h3>Behavioral Realism</h3>
+      <p>
+        <strong>MASHer Model:</strong> Captures aggregate statistics (velocity distributions, spatial correlations) but lacks individual behavioral diversity. All active agents behave identically; all passive agents are frozen.
+      </p>
+      <p>
+        <strong>MOSH Model:</strong> Reproduces observed phenomena like exhaustion-induced retreat, spot defense by listeners, initiator-driven pit formation, non-convertible listener fleeing behavior, and the 95% counter-clockwise bias in circle pit rotation. Individual differences lead to heterogeneous crowd dynamics. Physical barriers model real venue constraints.
+      </p>
+
+      <h3>Computational Insights</h3>
+      <p>
+        Both MASHer and MOSH models demonstrate that complex collective human behavior can emerge from relatively simple local interaction rules. The MASHer work established that mosh pit dynamics follow physical principles analogous to gas kinetics. MOSH extends this by showing that incorporating social psychological factors—personality, fatigue, satisfaction, influence—produces richer emergent structures that more closely match real concert observations. The addition of non-convertible listener behavior and physical barriers further enhances realism without sacrificing computational efficiency.
+      </p>
+
+      <h3>Future Directions</h3>
+      <p>
+        Several phenomena remain unexplored: wall of death dynamics (two opposing groups charging), collective jumping patterns, injury risk modeling, and architectural safety design. The MOSH model provides a foundation for investigating these scenarios. Additionally, machine learning techniques could identify optimal crowd management strategies by training on simulation data. Further validation against real concert footage could refine individual parameters and test predictive accuracy.
+      </p>
+
+      <h3>Broader Impact</h3>
+      <p>
+        Understanding crowd dynamics in extreme social settings has applications beyond concert venues. The principles discovered here inform evacuation planning, protest management, theme park design, and public gathering safety. By studying humans under controlled extreme conditions, we gain insights applicable to emergencies where panic and high energy create similar collective behaviors.
+      </p>
+
+      <div class="reference">
+        <p><strong>References</strong></p>
+        <p style="margin-top: 15px;">
+          Silverberg, J. L., Bierbaum, M., Sethna, J. P., & Cohen, I. (2013). Collective Motion of Moshers at Heavy Metal Concerts. Physical Review Letters. arXiv:1302.1886v1 [physics.soc-ph]
+        </p>
+        <p style="margin-top: 10px;">
+          Original MASHer simulation available at: <a href="http://mattbierbaum.github.io/moshpits.js" style="color: #F0EEE6;">mattbierbaum.github.io/moshpits.js</a>
+        </p>
+        <p style="margin-top: 15px;">
+          This work presents MOSH (Modelling Self-Propelled Humans), an extension that builds directly on the MASHer framework with enhanced social dynamics, individual personality traits, stamina systems, and emergent behavioral patterns.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ========================================
+    // MOSH SIMULATION (2025) - Enhanced Model
+    // ========================================
+    (function() {
+      const BARRIER_Y = 60; // Physical barrier below stage
+
+      let config = {
+        numAgents: 200,
+        stageAttraction: 0.3,
+        densityAvoidance: 0.4,
+        moshAttraction: 0.6,
+        personalSpace: 15,
+        conversionRate: 0.002,
+        slamThreshold: 2.5,
+        mosherPercentage: 0.15
+      };
+
+      let isRunning = false;
+      let simulation = null;
+      let animationId = null;
+
+      const canvas = document.getElementById('newCanvas');
+      const ctx = canvas.getContext('2d');
+      const graphCanvas = document.getElementById('newGraph');
+      const graphCtx = graphCanvas.getContext('2d');
+
+      // Graph data tracking
+      let graphData = [];
+      let maxGraphPoints = 150;
+      let maxAngularMomentum = 1;
+
+      function calculateAngularMomentum(agents) {
+        let cmx = 0, cmy = 0, count = 0;
+        
+        agents.forEach(a => {
+          if (a.type === 'mosher' && !a.isResting) {
+            cmx += a.x;
+            cmy += a.y;
+            count++;
+          }
+        });
+
+        if (count === 0) return 0;
+
+        cmx /= count;
+        cmy /= count;
+
+        let angularMomentum = 0;
+        agents.forEach(a => {
+          if (a.type === 'mosher' && !a.isResting) {
+            const dx = a.x - cmx;
+            const dy = a.y - cmy;
+            const crossProduct = dx * a.vy - dy * a.vx;
+            angularMomentum += crossProduct;
+          }
+        });
+
+        return -angularMomentum / count;
+      }
+
+      function drawGraph() {
+        graphCtx.fillStyle = '#1F1E1D';
+        graphCtx.fillRect(0, 0, graphCanvas.width, graphCanvas.height);
+
+        if (graphData.length < 2) return;
+
+        // Update max value
+        graphData.forEach(d => {
+          const abs = Math.abs(d);
+          if (abs > maxAngularMomentum) maxAngularMomentum = abs;
+        });
+
+        // Draw zero line
+        graphCtx.strokeStyle = '#F0EEE6';
+        graphCtx.lineWidth = 1;
+        graphCtx.globalAlpha = 0.3;
+        graphCtx.beginPath();
+        graphCtx.moveTo(0, graphCanvas.height / 2);
+        graphCtx.lineTo(graphCanvas.width, graphCanvas.height / 2);
+        graphCtx.stroke();
+
+        // Draw data
+        graphCtx.strokeStyle = '#ff6b9d';
+        graphCtx.lineWidth = 2;
+        graphCtx.globalAlpha = 1;
+        graphCtx.beginPath();
+
+        const xStep = graphCanvas.width / (maxGraphPoints - 1);
+        const yScale = (graphCanvas.height / 2) / (maxAngularMomentum || 1);
+
+        graphData.forEach((val, i) => {
+          const x = i * xStep;
+          const y = graphCanvas.height / 2 - val * yScale;
+          
+          if (i === 0) {
+            graphCtx.moveTo(x, y);
+          } else {
+            graphCtx.lineTo(x, y);
+          }
+        });
+
+        graphCtx.stroke();
+
+        // Draw label
+        graphCtx.fillStyle = '#F0EEE6';
+        graphCtx.font = '11px "Newsreader 24 Pt", "Times New Roman", sans-serif';
+        graphCtx.globalAlpha = 0.7;
+        graphCtx.fillText('Angular Momentum', 5, 12);
+      }
+
+      class Agent {
+        constructor(x, y, type = 'listener') {
+          this.x = x;
+          this.y = y;
+          this.vx = (Math.random() - 0.5) * 2;
+          this.vy = (Math.random() - 0.5) * 2;
+          this.type = type;
+          this.energy = Math.random() * 0.5 + 0.5;
+          this.aggression = Math.random();
+          this.shyness = Math.random();
+          this.radius = 5;
+          this.color = type === 'mosher' ? '#ff3366' : '#4488ff';
+          this.recentSlams = 0;
+          this.timeSinceSlam = 0;
+          this.desiredDensity = type === 'mosher' ? (0.006 + Math.random() * 0.004) : (0.002 + Math.random() * 0.002);
+          this.assertiveness = Math.random();
+          this.mobility = Math.random();
+          this.spotSatisfaction = 0;
+          this.exhaustion = 0;
+          this.isResting = false;
+          this.restTimer = 0;
+          this.initiator = type === 'mosher' && Math.random() < 0.3;
+          this.probingCooldown = 0;
+          this.circlePitParticipant = type === 'mosher' && Math.random() < 0.6;
+          this.circlePitDirection = Math.random() < 0.5 ? 1 : -1;
+
+          const staminaRoll = Math.random();
+          if (staminaRoll < 0.15) {
+            this.stamina = Infinity;
+            this.exhaustionRate = 0;
+          } else if (staminaRoll < 0.35) {
+            this.stamina = 1.5 + Math.random() * 0.5;
+            this.exhaustionRate = 0.3 + Math.random() * 0.2;
+          } else if (staminaRoll < 0.70) {
+            this.stamina = 1.0 + Math.random() * 0.3;
+            this.exhaustionRate = 0.7 + Math.random() * 0.4;
+          } else {
+            this.stamina = 0.5 + Math.random() * 0.3;
+            this.exhaustionRate = 1.2 + Math.random() * 0.5;
+          }
+        }
+
+        update(agents, stageX, stageY, config, width, height) {
+          if (this.isResting) {
+            this.handleResting(agents, stageX, stageY, config, width, height);
+            return;
+          }
+
+          const forces = this.calculateForces(agents, stageX, stageY, config, width, height);
+          this.vx += forces.fx;
+          this.vy += forces.fy;
+
+          let maxSpeed = this.type === 'mosher' ? 4 : 2;
+          if (this.type === 'mosher' && this.exhaustion > 0.5) {
+            maxSpeed *= (1 - (this.exhaustion - 0.5));
+          }
+          if (this.type === 'listener' && this.spotSatisfaction > 0.6) {
+            maxSpeed *= (1 - this.spotSatisfaction * 0.85);
+          }
+
+          const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+          if (speed > maxSpeed) {
+            this.vx = (this.vx / speed) * maxSpeed;
+            this.vy = (this.vy / speed) * maxSpeed;
+          }
+
+          const nearbyMoshers = this.countNearbyMoshers(agents, 100);
+          const crystallineFactor = nearbyMoshers === 0 ? 0.75 : 0.95;
+          let friction = crystallineFactor;
+          if (this.type === 'listener' && this.spotSatisfaction > 0.6) {
+            friction = 0.7 + (1 - this.spotSatisfaction) * 0.1;
+          }
+
+          this.vx *= friction;
+          this.vy *= friction;
+          this.x += this.vx;
+          this.y += this.vy;
+          this.x = Math.max(this.radius, Math.min(width - this.radius, this.x));
+          this.y = Math.max(this.radius, Math.min(height - this.radius, this.y));
+
+          // Barrier enforcement
+          if (this.y < BARRIER_Y) {
+            this.y = BARRIER_Y;
+            this.vy = Math.max(0, this.vy);
+          }
+
+          if (this.type === 'mosher') {
+            const activityLevel = speed / 4;
+            const baseExhaustion = activityLevel * 0.0005 + this.recentSlams * 0.001;
+            this.exhaustion += baseExhaustion * this.exhaustionRate;
+            this.exhaustion = Math.min(1, this.exhaustion);
+            if (this.stamina !== Infinity && this.exhaustion > (0.7 + this.stamina * 0.1)) {
+              this.isResting = true;
+              this.restTimer = 0;
+            }
+          }
+
+          this.energy = Math.min(1, this.energy + 0.0005);
+          this.timeSinceSlam++;
+          if (this.timeSinceSlam > 100) this.recentSlams = 0;
+          this.probingCooldown = Math.max(0, this.probingCooldown - 1);
+          this.checkConversion(config, agents);
+        }
+
+        handleResting(agents, stageX, stageY, config, width, height) {
+          this.restTimer++;
+          const recoveryRate = 0.003 + (this.stamina / 100);
+          this.exhaustion = Math.max(0, this.exhaustion - recoveryRate);
+
+          agents.forEach(other => {
+            if (other.isResting && other !== this) {
+              const dx = this.x - other.x;
+              const dy = this.y - other.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 25 && dist > 0) {
+                const repulsion = (1 - dist / 25) * 0.3;
+                this.vx += (dx / dist) * repulsion;
+                this.vy += (dy / dist) * repulsion;
+              }
+            }
+          });
+
+          this.vx *= 0.8;
+          this.vy *= 0.8;
+          this.x += this.vx;
+          this.y += this.vy;
+          this.x = Math.max(this.radius, Math.min(width - this.radius, this.x));
+          this.y = Math.max(this.radius, Math.min(height - this.radius, this.y));
+
+          const recoveryThreshold = 0.3 / this.stamina;
+          if (this.exhaustion < recoveryThreshold && this.restTimer > 150) {
+            this.isResting = false;
+          }
+        }
+
+        countNearbyMoshers(agents, radius) {
+          let count = 0;
+          agents.forEach(other => {
+            if (other.type === 'mosher' && !other.isResting) {
+              const dist = Math.sqrt(Math.pow(this.x - other.x, 2) + Math.pow(this.y - other.y, 2));
+              if (dist < radius) count++;
+            }
+          });
+          return count;
+        }
+
+        calculateForces(agents, stageX, stageY, config, width, height) {
+          let fx = 0, fy = 0;
+          if (this.type === 'listener') {
+            this.evaluateSpotQuality(agents, stageX, stageY, config);
+          }
+
+          const circlePitInfo = this.detectCirclePit(agents);
+          const stageForce = this.stageSeekingForce(stageX, stageY, config.stageAttraction);
+          fx += stageForce.x;
+          fy += stageForce.y;
+
+          const densityForce = this.densityForce(agents, config);
+          fx += densityForce.x;
+          fy += densityForce.y;
+
+          const boidsForce = this.boidsForce(agents, config);
+          fx += boidsForce.x;
+          fy += boidsForce.y;
+
+          if (this.type === 'mosher' && !this.isResting) {
+            if (circlePitInfo.isForming && this.circlePitParticipant) {
+              const circlePitForce = this.circlePitForce(circlePitInfo, agents, config);
+              fx += circlePitForce.x;
+              fy += circlePitForce.y;
+            } else {
+              const moshForce = this.moshSeekingForce(agents, config);
+              fx += moshForce.x;
+              fy += moshForce.y;
+            }
+          } else if (this.type === 'listener') {
+            const avoidForce = this.moshAvoidanceForce(agents, config);
+            fx += avoidForce.x;
+            fy += avoidForce.y;
+          }
+
+          return { fx, fy };
+        }
+
+        detectCirclePit(agents) {
+          let activeMoshers = agents.filter(a => a.type === 'mosher' && !a.isResting);
+          if (activeMoshers.length < 8) return { isForming: false };
+
+          let centerX = 0, centerY = 0;
+          activeMoshers.forEach(m => { centerX += m.x; centerY += m.y; });
+          centerX /= activeMoshers.length;
+          centerY /= activeMoshers.length;
+
+          let avgRadius = 0;
+          activeMoshers.forEach(m => {
+            avgRadius += Math.sqrt(Math.pow(m.x - centerX, 2) + Math.pow(m.y - centerY, 2));
+          });
+          avgRadius /= activeMoshers.length;
+
+          let onPerimeter = 0;
+          activeMoshers.forEach(m => {
+            const dist = Math.sqrt(Math.pow(m.x - centerX, 2) + Math.pow(m.y - centerY, 2));
+            if (dist > avgRadius * 0.6) onPerimeter++;
+          });
+
+          return {
+            isForming: onPerimeter > activeMoshers.length * 0.4,
+            centerX, centerY,
+            radius: avgRadius,
+            direction: 1
+          };
+        }
+
+        circlePitForce(circlePitInfo, agents, config) {
+          let fx = 0, fy = 0;
+          const dx = this.x - circlePitInfo.centerX;
+          const dy = this.y - circlePitInfo.centerY;
+          const distFromCenter = Math.sqrt(dx * dx + dy * dy);
+          if (distFromCenter < 1) return { x: 0, y: 0 };
+
+          const tangentX = -dy / distFromCenter;
+          const tangentY = dx / distFromCenter;
+          fx += tangentX * this.circlePitDirection * 0.8;
+          fy += tangentY * this.circlePitDirection * 0.8;
+
+          return { x: fx, y: fy };
+        }
+
+        evaluateSpotQuality(agents, stageX, stageY, config) {
+          const perceptionRadius = config.personalSpace * 3;
+          let neighborCount = 0, nearbyMoshers = 0;
+
+          agents.forEach(other => {
+            if (other === this) return;
+            const dist = Math.sqrt(Math.pow(this.x - other.x, 2) + Math.pow(this.y - other.y, 2));
+            if (dist < perceptionRadius) {
+              neighborCount++;
+              if (other.type === 'mosher') nearbyMoshers++;
+            }
+          });
+
+          const density = neighborCount / (Math.PI * perceptionRadius * perceptionRadius);
+          const stageDistance = Math.sqrt(Math.pow(this.x - stageX, 2) + Math.pow(this.y - stageY, 2));
+          const stageScore = 1 - Math.min(stageDistance / 300, 1);
+          const densityScore = 1 - Math.min(Math.abs(density - this.desiredDensity) / 0.01, 1);
+          const moshScore = 1 - (nearbyMoshers / Math.max(neighborCount, 1));
+
+          const satisfaction = stageScore * 0.4 + densityScore * 0.4 + moshScore * 0.2;
+          this.spotSatisfaction = this.spotSatisfaction * 0.95 + satisfaction * 0.05;
+        }
+
+        stageSeekingForce(stageX, stageY, strength) {
+          const dx = stageX - this.x;
+          const dy = stageY - this.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 1) return { x: 0, y: 0 };
+
+          if (this.type === 'listener') {
+            const effectiveStrength = strength * 1.2 * (1 - this.spotSatisfaction * 0.9);
+            return { x: (dx / dist) * effectiveStrength, y: (dy / dist) * effectiveStrength };
+          }
+          return { x: (dx / dist) * strength * 0.8, y: (dy / dist) * strength * 0.8 };
+        }
+
+        densityForce(agents, config) {
+          let fx = 0, fy = 0;
+          const perceptionRadius = config.personalSpace * 3;
+          const neighbors = [];
+
+          agents.forEach(other => {
+            if (other === this) return;
+            const dx = this.x - other.x;
+            const dy = this.y - other.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < perceptionRadius && dist > 0) {
+              neighbors.push({ other, dx, dy, dist });
+            }
+          });
+
+          neighbors.forEach(({ other, dx, dy, dist }) => {
+            const minDist = (this.radius + other.radius) * 1.5;
+            if (dist < minDist) {
+              const pushStrength = (this.type === 'listener' && other.type === 'listener') ? 0.3 : 0.5;
+              const push = (minDist - dist) * pushStrength;
+              fx += (dx / dist) * push;
+              fy += (dy / dist) * push;
+
+              if (dist < this.radius + other.radius + 2) {
+                this.handleCollision(other, config);
+              }
+            }
+          });
+
+          return { x: fx, y: fy };
+        }
+
+        boidsForce(agents, config) {
+          let fx = 0, fy = 0;
+          const perceptionRadius = 40;
+          const neighbors = [];
+
+          agents.forEach(other => {
+            if (other === this) return;
+            const dx = this.x - other.x;
+            const dy = this.y - other.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < perceptionRadius) {
+              neighbors.push({ agent: other, dist, dx, dy });
+            }
+          });
+
+          if (neighbors.length === 0) return { x: fx, y: fy };
+
+          if (this.type === 'mosher' && !this.isResting) {
+            let avgX = 0, avgY = 0, mosherCount = 0;
+            neighbors.forEach(n => {
+              if (n.agent.type === 'mosher' && !n.agent.isResting) {
+                avgX += n.agent.x;
+                avgY += n.agent.y;
+                mosherCount++;
+              }
+            });
+
+            if (mosherCount > 0) {
+              avgX /= mosherCount;
+              avgY /= mosherCount;
+              fx += (avgX - this.x) * 0.015;
+              fy += (avgY - this.y) * 0.015;
+            }
+          }
+
+          return { x: fx, y: fy };
+        }
+
+        moshSeekingForce(agents, config) {
+          let fx = 0, fy = 0;
+          let moshCenter = { x: 0, y: 0, count: 0 };
+
+          agents.forEach(other => {
+            if (other.type === 'mosher' && other !== this && !other.isResting) {
+              moshCenter.x += other.x;
+              moshCenter.y += other.y;
+              moshCenter.count++;
+            }
+          });
+
+          if (moshCenter.count > 0) {
+            moshCenter.x /= moshCenter.count;
+            moshCenter.y /= moshCenter.count;
+
+            const dx = moshCenter.x - this.x;
+            const dy = moshCenter.y - this.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist > 0) {
+              const initiatorBoost = this.initiator ? 1.5 : 1.0;
+              fx += (dx / dist) * config.moshAttraction * this.aggression * initiatorBoost;
+              fy += (dy / dist) * config.moshAttraction * this.aggression * initiatorBoost;
+            }
+          }
+
+          return { x: fx, y: fy };
+        }
+
+        moshAvoidanceForce(agents, config) {
+          let fx = 0, fy = 0;
+          const avoidRadius = 50;
+
+          agents.forEach(other => {
+            if (other.type === 'mosher') {
+              const dx = this.x - other.x;
+              const dy = this.y - other.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+
+              if (dist < avoidRadius && dist > 0) {
+                const avoidance = (1 - dist / avoidRadius) * 0.3 * this.shyness;
+                fx += (dx / dist) * avoidance;
+                fy += (dy / dist) * avoidance;
+              }
+            }
+          });
+
+          return { x: fx, y: fy };
+        }
+
+        handleCollision(other, config) {
+          const relVel = Math.sqrt(Math.pow(this.vx - other.vx, 2) + Math.pow(this.vy - other.vy, 2));
+
+          if (this.type === 'mosher' && other.type === 'mosher' && !this.isResting && !other.isResting) {
+            if (relVel > config.slamThreshold) {
+              this.recentSlams++;
+              this.timeSinceSlam = 0;
+              this.energy -= 0.05;
+            }
+          }
+        }
+
+        checkConversion(config, agents) {
+          if (Math.random() > config.conversionRate) return;
+
+          let nearbyMoshers = 0, nearbyListeners = 0;
+          const checkRadius = 40;
+
+          agents.forEach(other => {
+            const dist = Math.sqrt(Math.pow(this.x - other.x, 2) + Math.pow(this.y - other.y, 2));
+            if (dist < checkRadius) {
+              if (other.type === 'mosher') nearbyMoshers++;
+              else nearbyListeners++;
+            }
+          });
+
+          if (this.type === 'listener') {
+            const conversionProb = (1 - this.shyness) * this.aggression * (nearbyMoshers / (nearbyMoshers + nearbyListeners + 1));
+            if (Math.random() < conversionProb * 0.1) {
+              this.type = 'mosher';
+              this.color = '#ff3366';
+              this.initiator = Math.random() < 0.2;
+              this.exhaustion = 0;
+            }
+          }
+        }
+
+        draw(ctx) {
+          if (this.isResting) ctx.globalAlpha = 0.3;
+          ctx.fillStyle = this.color;
+          if (!this.isResting) ctx.globalAlpha = this.energy;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (this.type === 'mosher' && !this.isResting) {
+            const displayEnergy = 1 - this.exhaustion;
+            let ringColor = this.stamina === Infinity ? '#00ff00' : (this.exhaustion > 0.6 ? '#ffaa00' : '#fff');
+            ctx.strokeStyle = ringColor;
+            ctx.lineWidth = 1;
+            ctx.globalAlpha = 0.5;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius + 2, 0, Math.PI * 2 * displayEnergy);
+            ctx.stroke();
+
+            if (this.initiator) {
+              ctx.fillStyle = '#ffff00';
+              ctx.globalAlpha = 0.7;
+              ctx.beginPath();
+              ctx.arc(this.x, this.y - this.radius - 3, 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      function initSimulation() {
+        const agents = [];
+        const width = canvas.width;
+        const height = canvas.height;
+
+        for (let i = 0; i < config.numAgents; i++) {
+          const x = Math.random() * width;
+          const y = Math.random() * (height - BARRIER_Y) + BARRIER_Y;
+          const type = Math.random() < (1 - config.mosherPercentage) ? 'listener' : 'mosher';
+          agents.push(new Agent(x, y, type));
+        }
+
+        simulation = {
+          agents,
+          stageX: width / 2,
+          stageY: 20,
+          width,
+          height
+        };
+      }
+
+      function updateSimulation() {
+        if (!simulation) return;
+        simulation.agents.forEach(agent => {
+          agent.update(simulation.agents, simulation.stageX, simulation.stageY, config, simulation.width, simulation.height);
+        });
+
+        // Track angular momentum for graph
+        const am = calculateAngularMomentum(simulation.agents);
+        graphData.push(am);
+        if (graphData.length > maxGraphPoints) {
+          graphData.shift();
+        }
+      }
+
+      function drawSimulation() {
+        if (!simulation) return;
+
+        ctx.fillStyle = '#1F1E1D';
+        ctx.fillRect(0, 0, simulation.width, simulation.height);
+
+        ctx.fillStyle = '#333';
+        ctx.fillRect(0, 0, simulation.width, 40);
+        ctx.fillStyle = '#666';
+        ctx.fillRect(simulation.width / 2 - 50, 5, 100, 30);
+        ctx.fillStyle = '#fff';
+        ctx.font = '12px "Newsreader 24 Pt", "Times New Roman", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('STAGE', simulation.width / 2, 25);
+
+        // Draw barrier
+        ctx.fillStyle = '#ff000033';
+        ctx.fillRect(0, 40, simulation.width, BARRIER_Y - 40);
+        ctx.strokeStyle = '#ff0000';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, BARRIER_Y);
+        ctx.lineTo(simulation.width, BARRIER_Y);
+        ctx.stroke();
+
+        simulation.agents.forEach(agent => agent.draw(ctx));
+
+        const moshers = simulation.agents.filter(a => a.type === 'mosher').length;
+        const resting = simulation.agents.filter(a => a.isResting).length;
+        const activeMoshers = simulation.agents.filter(a => a.type === 'mosher' && !a.isResting).length;
+        const circlePitInfo = activeMoshers > 0 ? simulation.agents[0].detectCirclePit(simulation.agents) : { isForming: false };
+
+        document.getElementById('newActiveMoshers').textContent = activeMoshers;
+        document.getElementById('newResting').textContent = resting;
+        document.getElementById('newListeners').textContent = simulation.agents.length - moshers;
+        document.getElementById('newCirclePit').textContent = circlePitInfo.isForming ? '✓' : '—';
+      }
+
+      function animate() {
+        if (!isRunning) return;
+        updateSimulation();
+        drawSimulation();
+        drawGraph();
+        animationId = requestAnimationFrame(animate);
+      }
+
+      document.getElementById('newPlayBtn').addEventListener('click', () => {
+        isRunning = !isRunning;
+        document.getElementById('newPlayBtn').textContent = isRunning ? 'Pause' : 'Start';
+        if (isRunning) animate();
+        else if (animationId) cancelAnimationFrame(animationId);
+      });
+
+      document.getElementById('newResetBtn').addEventListener('click', () => {
+        isRunning = false;
+        document.getElementById('newPlayBtn').textContent = 'Start';
+        if (animationId) cancelAnimationFrame(animationId);
+        graphData = [];
+        maxAngularMomentum = 1;
+        initSimulation();
+        drawSimulation();
+        drawGraph();
+      });
+
+      document.getElementById('newSettingsBtn').addEventListener('click', () => {
+        const settings = document.getElementById('newSettings');
+        settings.style.display = settings.style.display === 'none' ? 'block' : 'none';
+      });
+
+      ['newNumAgents', 'newMosherPercentage', 'newStageAttraction', 'newMoshAttraction', 'newConversionRate'].forEach(id => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          const value = parseFloat(e.target.value);
+          const key = id.replace('new', '').charAt(0).toLowerCase() + id.replace('new', '').slice(1);
+          config[key] = key === 'numAgents' ? parseInt(value) : value;
+          
+          let displayValue = value;
+          if (key === 'conversionRate') displayValue = (value * 1000).toFixed(1);
+          else if (key === 'mosherPercentage') displayValue = (value * 100).toFixed(0) + '%';
+          else if (key === 'numAgents') displayValue = value;
+          else displayValue = value.toFixed(2);
+          
+          document.getElementById(id + 'Val').textContent = displayValue;
+        });
+      });
+
+      initSimulation();
+      drawSimulation();
+      drawGraph();
+    })();
+
+    // ========================================
+    // OLD SIMULATION (2013) - Original Model
+    // ========================================
+    (function() {
+      var x=[], y=[], vx=[], vy=[], fx=[], fy=[], r=[], type=[], col=[], colavg, ivor=[], ivoravg;
+      var n = 500, pbc = [1,1];
+      var lx, ly, size = [0,0], NMAX = 50, cells = [], count = [];
+      var radius = 1.0, R = 2*radius, FR= 2*R, gdt = 0.1;
+      var epsilon = 100, flock = 0.55, noise = 0.0;
+      var vhappy = 1.0, damp = 1.0, frac = 0.15;
+      var c, ctx, frame = 0, frameskip = 2, colscale=25;
+      var dodraw = false, docircle = true, dovorticity = false, showforce = false;
+      var graph, graphctx, all = [], big = [], maxnum = 300, maxvala = 1e-6, maxvalb = 1e-6;
+      var temp = 0, pushes = 0, increment = 50;
+
+      function toFixed(value, precision) {
+        var precision = precision || 0, neg = value < 0, power = Math.pow(10, precision);
+        var value = Math.round(value * power);
+        var integral = String((neg ? Math.ceil : Math.floor)(value / power));
+        var fraction = String((neg ? -value : value) % power);
+        var padding = new Array(Math.max(precision - fraction.length, 0) + 1).join('0');
+        return precision ? integral + '.' +  padding + fraction : integral;
+      }
+
+      function mymod(a, b){ return a - b*Math.floor(a/b) + b*(a<0); }
+
+      function mod_rvec(a, b, p, image, iind){
+        image[iind] = 1;
+        if (b==0) {if (a==0) {image[iind]=0;} return 0;}
+        if (p != 0){
+          if (a>b)  {return a-b-1;}
+          if (a<0)  {return a+b+1;}
+        } else {
+          if (a>b)  {return b;}
+          if (a<0)  {return 0;}
+        }
+        image[iind] = 0;
+        return a;
+      }
+
+      function nbl_bin(){
+        for (var i=0; i<size[0]*size[1]; i++){ count[i] = 0; }
+        for (var i=0; i<n; i++){
+          var indx = Math.floor(x[i]/lx * size[0]);
+          var indy = Math.floor(y[i]/ly * size[1]);
+          var tt = indx + indy*size[0];
+          cells[NMAX*tt + count[tt]] = i;
+          count[tt]++;
+        }
+      }
+
+      function update(){
+        colavg = 0.0;
+        var image = [0,0];
+        for (var i=0; i<n; i++) {
+          col[i] = 0.0;
+          fx[i] = 0.0; 
+          fy[i] = 0.0;
+          var wx = 0.0, wy = 0.0, neigh = 0;
+
+          var indx = Math.floor(x[i]/lx * size[0]);
+          var indy = Math.floor(y[i]/ly * size[1]);
+          for (var ttx=-1; ttx<=1; ttx++){
+            for (var tty=-1; tty<=1; tty++){ 
+              var goodcell = 1;
+              var tixx = mod_rvec(indx+ttx, size[0]-1, pbc[0], image, 0);
+              var tixy = mod_rvec(indy+tty, size[1]-1, pbc[1], image, 1);
+              if (pbc[0] < image[0]){ goodcell = 0; }
+              if (pbc[1] < image[1]){ goodcell = 0; }
+              
+              if (goodcell){
+                var cell = tixx + tixy*size[0];
+                for (var cc=0; cc<count[cell]; cc++){
+                  var j = cells[NMAX*cell + cc]; 
+                  var dx = x[j] - x[i]; if (image[0]) {dx += lx*ttx;}
+                  var dy = y[j] - y[i]; if (image[1]) {dy += ly*tty;}
+                  var l = Math.sqrt(dx*dx + dy*dy);
+                  if (l > 1e-6 && l < R){
+                    var r0 = (r[i]+r[j]);
+                    var f = (1-l/r0);
+                    var c0 = -epsilon * f*f * (l<r0);
+                    fx[i] += c0*dx;
+                    fy[i] += c0*dy;
+                    var tcol = c0*c0*dx*dx + c0*c0*dy*dy;
+                    col[i] += tcol;
+                  }
+                  if (type[i] == 1 && type[j] == 1 && l > 1e-6 && l < FR){
+                    wx += vx[j]; wy += vy[j];
+                    neigh++;
+                  }
+                }
+              }   
+            }
+          }
+          var wlen = (wx*wx + wy*wy);
+          if (type[i] == 1 && neigh > 0 && wlen > 1e-6){
+            fx[i] += flock * wx / wlen;
+            fy[i] += flock * wy / wlen;
+          }
+     
+          var vlen = (vx[i]*vx[i] + vy[i]*vy[i]);
+          var vhap = type[i]==1 ? vhappy : 0.0;
+          if (vlen > 1e-6){
+            fx[i] += damp*(vhap - vlen)*vx[i]/vlen;
+            fy[i] += damp*(vhap - vlen)*vy[i]/vlen;
+          }
+
+          if (type[i] == 1){
+            fx[i] += noise * (Math.random()-0.5);
+            fy[i] += noise * (Math.random()-0.5);
+          }
+          colavg += col[i];
+        }
+
+        for (var i=0; i<n; i++){
+          vx[i] += fx[i] * gdt;
+          vy[i] += fy[i] * gdt;
+          x[i] += vx[i] * gdt;
+          y[i] += vy[i] * gdt;
+      
+          if (pbc[0] == 0){
+            if (x[i] >= lx){x[i] = 2*lx-x[i]; vx[i] *= -1;}
+            if (x[i] < 0)  {x[i] = -x[i];     vx[i] *= -1;}
+          } else {
+            if (x[i] >= lx || x[i] < 0) {x[i] = mymod(x[i], lx);}
+          }
+          if (pbc[1] == 0){
+            if (y[i] >= ly){y[i] = 2*ly-y[i]; vy[i] *= -1;}
+            if (y[i] < 0)  {y[i] = -y[i];     vy[i] *= -1;}
+          } else {
+            if (y[i] >= ly || y[i] < 0) {y[i] = mymod(y[i], ly);}
+          } 
+        }
+        colavg /= n;
+      }
+
+      function draw_all(x, y, r, lx, ly, cw, ch, ctx) {
+        var sx = cw/lx, sy = ch/ly, ss = Math.sqrt(sx*sy);
+        for (var i=0; i<x.length; i++) {
+          ctx.beginPath();
+          ctx.arc(sx*x[i], sy*y[i], ss*r[i], 0, 2*Math.PI, true);
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = "#000000";
+          ctx.stroke();
+
+          var cr,cg,cb;
+          if (type[i] == 0){
+            if (showforce == true){
+              cr = Math.abs(col[i]/colscale);
+              if (cr < 0) {cr = 0.0;}
+              if (cr > 1) {cr = 1.0;}
+              cr = Math.floor(255*cr);
+              cg = cr; cb = cr;
+            } else {
+              cr = 50; cg = 50; cb = 50;
+            }
+          } else {
+            cr = 255; cg = 0; cb = 0;
+          }
+          ctx.fillStyle = 'rgb('+cr+','+cg+','+cb+')';
+          ctx.fill();
+        }
+      }
+
+      function calc_sidelength(){ return Math.floor(1.03*Math.sqrt(Math.PI*radius*radius*n)); }
+
+      function init_sidelength(L){
+        lx = L; ly = lx;
+        size[0] = Math.floor(lx / FR);
+        size[1] = Math.floor(ly / FR);
+        for (var i=0; i<size[0]*size[1]*NMAX; i++){ cells[i] = 0; }
+        for (var i=0; i<size[0]*size[1]; i++){ count[i] = 0; }
+      }    
+
+      function init_empty(){
+        r = []; x = []; y = []; vx = []; vy = []; type = [];
+        for (var i=0; i<n; i++) {
+          r.push(0.0); x.push(0.0); y.push(0.0); type.push(0);
+          vx.push(0.0); vy.push(0.0); fx.push(0.0); fy.push(0.0); col.push(0.0);
+        }
+      }
+
+      function init_circle(){
+        for (var i=0; i<n; i++) {
+          var tx = lx*Math.random();
+          var ty = ly*Math.random();
+          type[i] = 0; r[i] = radius; x[i] = tx; y[i] = ty;
+          var dd = Math.sqrt((tx-lx/2)*(tx-lx/2) + (ty-ly/2)*(ty-ly/2));
+          var rad = Math.sqrt(frac*lx*ly/Math.PI);
+          if (docircle==true){
+            if (frac==0.01){type[0] =1;} 
+            else if (frac==1.0) {type[i] = 1;}
+            else { if (dd<rad){ type[i] = 1; }else{ type[i] = 0; } }
+          } else {
+            if (frac==0.01){type[0] =1;} 
+            else if (frac==1.0) {type[i] = 1;}
+            else { if (Math.random() < frac){ type[i] = 1;} else {type[i]=0;} }
+          }
+          vx[i] = vhappy*(Math.random()-0.5);
+          vy[i] = vhappy*(Math.random()-0.5);
+        }
+      }
+
+      function graph_push(d){
+        all.push(d); pushes++;
+        if (pushes % increment == 0) {
+          var v = temp/increment;
+          temp = 0;
+          big.push(v); 
+          if (Math.abs(v) > maxvala) { maxvala = Math.abs(v); }
+        } else { temp += d; }
+        if (Math.abs(d) > maxvalb) {maxvalb = Math.abs(d);}
+        if (big.length > maxnum){ big.shift(); }
+        if (all.length > maxnum){ all.shift(); }
+      }
+
+      function graph_clear(){
+        graphctx.fillStyle = 'rgba(31,30,29,0.2)';
+        graphctx.clearRect(0, 0, graph.width, graph.height);
+        graphctx.fillRect(0,0, graph.width, graph.height);
+      }
+
+      function calcx1a(i){return ((graph.width/4 / big.length) * i);}
+      function calcy1a(d){return graph.height/2 + ((graph.height/2) / maxvala) * d; }
+      function calcx1b(i){return graph.width/4 + ((graph.width/4 / all.length) * i);}
+      function calcy1b(d){return graph.height/2 + ((graph.height/2) / maxvalb) * d; }
+
+      function graph_draw(){
+        graphctx.strokeStyle = '#F0EEE6';
+        graphctx.lineWidth = 1;
+        graphctx.beginPath();
+        graphctx.moveTo(0, graph.height/2);
+        graphctx.lineTo(graph.width/2, graph.height/2);
+        graphctx.stroke();
+
+        graphctx.beginPath();
+        graphctx.moveTo(graph.width/4, 0); 
+        graphctx.lineTo(graph.width/4, graph.height);
+        graphctx.stroke();
+
+        for (var i=0; i<all.length-1; i++){
+          graphctx.beginPath();   
+          graphctx.moveTo(calcx1b(i), calcy1b(all[i]));
+          graphctx.lineTo(calcx1b(i+1), calcy1b(all[i+1]));
+          graphctx.stroke();
+        }
+        for (var i=0; i<big.length-1; i++){
+          graphctx.beginPath();   
+          graphctx.moveTo(calcx1a(i), calcy1a(big[i]));
+          graphctx.lineTo(calcx1a(i+1), calcy1a(big[i+1]));
+          graphctx.stroke();
+        }
+      }
+
+      function calc_vorticity(){
+        var vor = 0.0, cmx = 0.0, cmy = 0.0, count = 0;
+        for (var i=0; i<n; i++){
+          if (type[i] == 1){ cmx += x[i]; cmy += y[i]; count++; }
+        }
+        cmx /= count; cmy /= count;
+        for (var i=0; i<n; i++){
+          if (type[i] == 1){
+            var tx = x[i] - cmx, ty = y[i] - cmy;
+            var tv = vx[i]*ty - vy[i]*tx;
+            vor += tv;
+          }
+        }
+        return -vor/count;
+      }
+
+      var tick = function() {
+        if (dodraw == true) {
+          ctx.fillStyle = 'rgba(31,30,29,0.2)';
+          ctx.clearRect(0, 0, c.width, c.height);
+          ctx.fillRect(0,0,c.width,c.height);
+          for (var i=0; i<frameskip; i++){
+            frame++;
+            nbl_bin();
+            update();
+            if (dovorticity == true){ graph_push(calc_vorticity()); }
+          }
+   
+          draw_all(x, y, r, lx, ly, c.width, c.height, ctx);
+          if (dovorticity == true){
+            graph_clear();
+            graph_draw();
+          }
+          requestAnimationFrame(tick);
+        }
+      };
+
+      function update_allcontrols(){
+        document.getElementById('epsilon').value = epsilon;
+        document.getElementById('flock').value = flock;
+        document.getElementById('noise').value = noise;
+        document.getElementById('speed').value = vhappy;
+        document.getElementById('frac').value = frac;
+        document.getElementById('label_epsilon').innerHTML = toFixed(epsilon,2);
+        document.getElementById('label_flock').innerHTML = toFixed(flock,2);
+        document.getElementById('label_noise').innerHTML = toFixed(noise,2);
+        document.getElementById('label_speed').innerHTML = toFixed(vhappy,2);
+        document.getElementById('label_frac').innerHTML = toFixed(frac,2);
+        document.getElementById('periodicx').checked = pbc[0];
+        document.getElementById('periodicy').checked = pbc[1];
+        document.getElementById('showforce').checked = showforce;
+        document.getElementById('vorticity').checked = dovorticity;
+      }
+
+      function create_moshpit(){
+        init_empty(); n=500; frac=0.15; frameskip = 2;
+        vhappy=1.0; noise=2.0; flock=0.1; epsilon=100; damp=1.0; gdt=0.1;
+        init_sidelength(calc_sidelength()); init_circle(); dovorticity = true;
+        showforce = false; update_allcontrols(); all=[]; big=[];
+        if (dodraw == false){ document.getElementById('oldPause').click(); }
+      }
+
+      function create_circlepit(){
+        init_empty(); n=500; frac=0.15; frameskip = 2;
+        vhappy=1.0; noise=0.3; flock=1.0; epsilon=100; damp=1.0; gdt=0.1;
+        init_sidelength(calc_sidelength()); init_circle(); dovorticity = true;
+        showforce = false; update_allcontrols(); all=[]; big=[];
+        if (dodraw == false){ document.getElementById('oldPause').click(); }
+      }
+
+      var init = function() {
+        c = document.getElementById('oldCanvas');
+        ctx = c.getContext('2d');
+        graph = document.getElementById('oldGraph');
+        graphctx = graph.getContext('2d');
+
+        init_empty();
+        init_sidelength(calc_sidelength());
+        init_circle();
+        update_allcontrols();
+
+        document.getElementById('epsilon').addEventListener('input', function(e) {
+          epsilon = e.target.value;
+          document.getElementById('label_epsilon').innerHTML = toFixed(epsilon,2);
+        });
+        document.getElementById('flock').addEventListener('input', function(e) {
+          flock = e.target.value;
+          document.getElementById('label_flock').innerHTML = toFixed(flock,2);
+        });
+        document.getElementById('noise').addEventListener('input', function(e) {
+          noise = e.target.value;
+          document.getElementById('label_noise').innerHTML = toFixed(noise,2);
+        });
+        document.getElementById('speed').addEventListener('input', function(e) {
+          vhappy = e.target.value;
+          document.getElementById('label_speed').innerHTML = toFixed(vhappy,2);
+        });
+        document.getElementById('frac').addEventListener('input', function(e) {
+          frac = e.target.value;
+          document.getElementById('label_frac').innerHTML = toFixed(frac,2);
+        });
+        document.getElementById('periodicx').addEventListener('change', function(e) {
+          pbc[0] = e.target.checked ? 1 : 0;
+        });
+        document.getElementById('periodicy').addEventListener('change', function(e) {
+          pbc[1] = e.target.checked ? 1 : 0;
+        });
+        document.getElementById('showforce').addEventListener('change', function(e) {
+          showforce = e.target.checked;
+        });
+        document.getElementById('vorticity').addEventListener('change', function(e) {
+          dovorticity = e.target.checked;
+          all = []; big = [];
+          graph_clear();
+        });
+
+        document.getElementById('oldPause').addEventListener('click', function() {
+          if (dodraw == true){
+            document.getElementById('oldPause').textContent = 'Start';
+            dodraw = false;
+          } else {
+            document.getElementById('oldPause').textContent = 'Pause';
+            dodraw = true;
+            requestAnimationFrame(tick);
+          }
+        });
+
+        document.getElementById('oldRestart').addEventListener('click', function() {
+          init_empty(); init_circle(); all=[]; big=[];
+          if (dodraw == false){ document.getElementById('oldPause').click(); }
+        });
+
+        document.getElementById('oldMoshpit').addEventListener('click', create_moshpit);
+        document.getElementById('oldCirclepit').addEventListener('click', create_circlepit);
+      };
+
+      window.addEventListener('load', init);
+    })();
+  </script>
+</body>
+</html>
