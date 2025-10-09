@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MOSH: Modelling Organized Self-Propelled Humans</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <style>
     * {
       margin: 0;
@@ -42,7 +45,7 @@
     }
 
     .subtitle {
-      font-size: 18px;
+      font-size: 20px;
       color: #F0EEE6;
       font-style: italic;
       margin-bottom: 10px;
@@ -50,7 +53,7 @@
     }
 
     .authors {
-      font-size: 14px;
+      font-size: 20px;
       color: #F0EEE6;
       margin-top: 20px;
       opacity: 0.8;
@@ -414,8 +417,8 @@
         <div id="newSettings" style="margin-top: 20px; width: 100%; max-width: 800px;">
           <div class="old-sim-controls" style="width: 100%; max-width: 800px;">
             <div class="control-group">
-              <label>Agents: <span id="newNumAgentsVal">1200</span></label>
-              <input type="range" id="newNumAgents" min="50" max="2000" value="1200">
+              <label>Agents: <span id="newNumAgentsVal">1800</span></label>
+              <input type="range" id="newNumAgents" min="50" max="2000" value="1800">
             </div>
             <div class="control-group">
               <label>Mosher Percentage: <span id="newMosherPercentageVal">15%</span></label>
@@ -529,7 +532,7 @@
 
       <h3>Our Contribution: MOSH Model</h3>
       <p>
-        This work extends the MASHer model by introducing sophisticated social agent behaviors that capture the nuanced dynamics of real mosh pits. The MOSH (Modelling Self-Propelled Humans) simulation incorporates individual personality traits, stamina systems, spatial satisfaction, dynamic type conversion, and emergent social structures. These enhancements enable stable, long-lasting emergent patterns across a wide range of parameters without requiring carefully tuned initial conditions.
+        This work extends the MASHer model by introducing sophisticated social agent behaviors that capture the nuanced dynamics of real mosh pits. The MOSH (Modelling Organized Self-Propelled Humans) simulation incorporates individual personality traits, stamina systems, spatial satisfaction, dynamic type conversion, and emergent social structures. These enhancements enable stable, long-lasting emergent patterns across a wide range of parameters without requiring carefully tuned initial conditions.
       </p>
     </section>
 
@@ -545,32 +548,35 @@
       <div class="equation-box">
         <h4>1. Hertzian Soft-Body Repulsion</h4>
         <p class="equation">
-          F_repulsion^i = ε(1 - r_ij / 2r_0)^(5/2) * r̂_ij  if r_ij &lt; 2r_0, else 0
+          $\vec{F}_{\text{repulsion}}^i = \begin{cases} 
+          \varepsilon\left(1 - \frac{r_{ij}}{2r_0}\right)^{5/2} \hat{r}_{ij} & \text{if } r_{ij} < 2r_0 \\
+          0 & \text{otherwise}
+          \end{cases}$
         </p>
         <p class="equation-desc">
-          where ε is the repulsion strength, r_ij is the distance between agents i and j, 
-          r_0 is the agent radius, and r̂_ij is the unit vector pointing from j to i.
+          where $\varepsilon$ is the repulsion strength, $r_{ij}$ is the distance between agents $i$ and $j$, 
+          $r_0$ is the agent radius, and $\hat{r}_{ij}$ is the unit vector pointing from $j$ to $i$.
         </p>
       </div>
 
       <div class="equation-box">
         <h4>2. Self-Propulsion</h4>
         <p class="equation">
-          F_propulsion^i = μ(v_0 - v_i) * v̂_i
+          $\vec{F}_{\text{propulsion}}^i = \mu(v_0 - v_i)\hat{v}_i$
         </p>
         <p class="equation-desc">
-          where μ is the damping coefficient, v_0 is the preferred speed (v_0 = 1 for active MASHers, 
-          v_0 = 0 for passive MASHers), v_i is the current speed, and v̂_i is the velocity direction.
+          where $\mu$ is the damping coefficient, $v_0$ is the preferred speed ($v_0 = 1$ for active MASHers, 
+          $v_0 = 0$ for passive MASHers), $v_i$ is the current speed, and $\hat{v}_i$ is the velocity direction.
         </p>
       </div>
 
       <div class="equation-box">
         <h4>3. Flocking Interaction</h4>
         <p class="equation">
-          F_flocking^i = α * (Σ v_j) / |Σ v_j|  for j in N_i
+          $\vec{F}_{\text{flocking}}^i = \alpha \frac{\sum_{j\in N_i} \vec{v}_j}{\left|\sum_{j\in N_i} \vec{v}_j\right|}$
         </p>
         <p class="equation-desc">
-          where α is the flocking strength, N_i is the set of neighbors within radius r_flock = 4r_0, 
+          where $\alpha$ is the flocking strength, $N_i$ is the set of neighbors within radius $r_{\text{flock}} = 4r_0$, 
           and the summation aligns the agent's velocity with nearby active MASHers.
         </p>
       </div>
@@ -578,10 +584,10 @@
       <div class="equation-box">
         <h4>4. Gaussian Random Noise</h4>
         <p class="equation">
-          F_noise^i = η_i
+          $\vec{F}_{\text{noise}}^i = \vec{\eta}_i$
         </p>
         <p class="equation-desc">
-          where η_i is a vector with components drawn from a Gaussian distribution with zero mean and 
+          where $\vec{\eta}_i$ is a vector with components drawn from a Gaussian distribution with zero mean and 
           variable standard deviation (applied only to active MASHers).
         </p>
       </div>
@@ -589,13 +595,13 @@
       <div class="equation-box">
         <h4>Total Force and Update</h4>
         <p class="equation">
-          F_total^i = F_repulsion^i + F_propulsion^i + F_flocking^i + F_noise^i
+          $\vec{F}_{\text{total}}^i = \vec{F}_{\text{repulsion}}^i + \vec{F}_{\text{propulsion}}^i + \vec{F}_{\text{flocking}}^i + \vec{F}_{\text{noise}}^i$
         </p>
         <p class="equation">
-          v_i(t + Δt) = v_i(t) + F_total^i * Δt
+          $\vec{v}_i(t + \Delta t) = \vec{v}_i(t) + \vec{F}_{\text{total}}^i \Delta t$
         </p>
         <p class="equation">
-          r_i(t + Δt) = r_i(t) + v_i(t) * Δt
+          $\vec{r}_i(t + \Delta t) = \vec{r}_i(t) + \vec{v}_i(t) \Delta t$
         </p>
         <p class="equation-desc">
           Positions and velocities are updated using the Newton-Störmer-Verlet algorithm with periodic boundary conditions.
@@ -604,36 +610,36 @@
 
       <h3>MOSH Model Equations (2025)</h3>
       <p>
-        The MOSH model extends MASHer with additional social forces and individual agent properties. Each agent i has 
-        personality traits (aggression a_i, shyness s_i, assertiveness α_i, mobility m_i), 
-        stamina σ_i, exhaustion e_i, and spot satisfaction S_i (for listeners).
+        The MOSH model extends MASHer with additional social forces and individual agent properties. Each agent $i$ has 
+        personality traits (aggression $a_i$, shyness $s_i$, assertiveness $\alpha_i$, mobility $m_i$), 
+        stamina $\sigma_i$, exhaustion $e_i$, and spot satisfaction $S_i$ (for listeners).
       </p>
 
       <div class="equation-box">
         <h4>1. Enhanced Density-Based Forces</h4>
         <p class="equation">
-          ρ_i = N_i / (π * R_perception^2)
+          $\rho_i = \frac{N_i}{\pi R_{\text{perception}}^2}$
         </p>
         <p class="equation-desc">
-          Local density around agent i, where N_i is the number of neighbors within R_perception = 3 × personalSpace.
+          Local density around agent $i$, where $N_i$ is the number of neighbors within $R_{\text{perception}} = 3 \times \text{personalSpace}$.
         </p>
         
         <p class="equation">
-          F_density^i = Σ [f_collision(r_ij) + f_pressure(ρ_i, r_ij)] for j in N_i
+          $\vec{F}_{\text{density}}^i = \sum_{j\in N_i} \left[ f_{\text{collision}}(r_{ij}) + f_{\text{pressure}}(\rho_i, r_{ij}) \right]$
         </p>
         <p class="equation-desc">
-          For listeners: f_pressure = (ρ_i - ρ_desired) × 200 × k_avoid × m_i × (1 - α_i × discomfort)<br/>
-          For moshers: Different density preferences (ρ_desired_mosher ∈ [0.006, 0.010], ρ_desired_listener ∈ [0.002, 0.004])
+          For listeners: $f_{\text{pressure}} = (\rho_i - \rho_{\text{desired}}) \times 200 \times k_{\text{avoid}} \times m_i \times (1 - \alpha_i \times \text{discomfort})$<br/>
+          For moshers: Different density preferences ($\rho_{\text{desired}}^{\text{mosher}} \in [0.006, 0.010]$, $\rho_{\text{desired}}^{\text{listener}} \in [0.002, 0.004]$)
         </p>
       </div>
 
       <div class="equation-box">
         <h4>2. Enhanced Boids Forces</h4>
         <p class="equation">
-          F_cohesion^i = 0.03 × (r̄_moshers - r_i)  [moshers only]
+          $\vec{F}_{\text{cohesion}}^i = 0.03 \times (\bar{r}_{\text{moshers}} - \vec{r}_i) \quad \text{[moshers only]}$
         </p>
         <p class="equation">
-          F_alignment^i = 0.12 × (v̄_moshers - v_i)  [moshers only]
+          $\vec{F}_{\text{alignment}}^i = 0.12 \times (\bar{v}_{\text{moshers}} - \vec{v}_i) \quad \text{[moshers only]}$
         </p>
         <p class="equation-desc">
           Stronger cohesion (2× increase) and alignment (1.5× increase) compared to MASHer model, 
@@ -644,61 +650,61 @@
       <div class="equation-box">
         <h4>3. Spot Satisfaction (Listeners)</h4>
         <p class="equation">
-          S_i = 0.4 × S_stage + 0.4 × S_density + 0.2 × S_mosh
+          $S_i = 0.4 \times S_{\text{stage}} + 0.4 \times S_{\text{density}} + 0.2 \times S_{\text{mosh}}$
         </p>
         <p class="equation">
-          S_stage = 1 - min(d_stage/300, 1)
+          $S_{\text{stage}} = 1 - \min(d_{\text{stage}}/300, 1)$
         </p>
         <p class="equation">
-          S_density = 1 - min(|ρ_i - ρ_desired|/0.01, 1)
+          $S_{\text{density}} = 1 - \min(|\rho_i - \rho_{\text{desired}}|/0.01, 1)$
         </p>
         <p class="equation">
-          S_mosh = 1 - (N_moshers / N_i)
+          $S_{\text{mosh}} = 1 - \frac{N_{\text{moshers}}}{N_i}$
         </p>
         <p class="equation-desc">
-          Satisfied listeners (S_i &gt; 0.6) reduce movement: v_max ← v_max × (1 - 0.85 × S_i) 
-          and increase friction: f_friction = 0.7 + 0.1 × (1 - S_i)
+          Satisfied listeners ($S_i > 0.6$) reduce movement: $v_{\max} \leftarrow v_{\max} \times (1 - 0.85S_i)$ 
+          and increase friction: $f_{\text{friction}} = 0.7 + 0.1(1 - S_i)$
         </p>
       </div>
 
       <div class="equation-box">
         <h4>4. Stamina and Exhaustion System</h4>
         <p class="equation">
-          e_i(t + Δt) = e_i(t) + [(v_i/4 × 0.0005) + (slams_i × 0.001)] × k_exhaustion^i
+          $e_i(t + \Delta t) = e_i(t) + [(v_i/4 \times 0.0005) + (\text{slams}_i \times 0.001)] \times k_{\text{exhaustion}}^i$
         </p>
         <p class="equation-desc">
-          Exhaustion increases with activity. Stamina distribution: 15% tireless (σ = ∞), 20% high (σ ∈ [1.5, 2.0]), 
-          35% average (σ ∈ [1.0, 1.3]), 30% low (σ ∈ [0.5, 0.8]). Resting triggered when e_i &gt; 0.7 + 0.1 × σ_i.
+          Exhaustion increases with activity. Stamina distribution: 15% tireless ($\sigma = \infty$), 20% high ($\sigma \in [1.5, 2.0]$), 
+          35% average ($\sigma \in [1.0, 1.3]$), 30% low ($\sigma \in [0.5, 0.8]$). Resting triggered when $e_i > 0.7 + 0.1\sigma_i$.
         </p>
         <p class="equation">
-          Recovery: e_i(t + Δt) = max(0, e_i(t) - [0.003 + σ_i/100])  [while resting]
+          $\text{Recovery: } e_i(t + \Delta t) = \max(0, e_i(t) - [0.003 + \sigma_i/100]) \quad \text{[while resting]}$
         </p>
       </div>
 
       <div class="equation-box">
         <h4>5. Circle Pit Dynamics</h4>
         <p class="equation">
-          F_radial^i = -0.3 × sign(r_i - R_pit) × r̂_i
+          $\vec{F}_{\text{radial}}^i = -0.3 \times \text{sign}(r_i - R_{\text{pit}}) \times \hat{r}_i$
         </p>
         <p class="equation">
-          F_tangential^i = 0.8 × d_i × θ̂_i
+          $\vec{F}_{\text{tangential}}^i = 0.8 \times d_i \times \hat{\theta}_i$
         </p>
         <p class="equation-desc">
-          where r_i is distance from pit center, R_pit is average radius, d_i ∈ {-1, +1} is rotation direction, 
-          and θ̂_i is tangent vector. Spacing control: adjust tangential force ±0.2 based on distance to nearest mosher ahead.
+          where $r_i$ is distance from pit center, $R_{\text{pit}}$ is average radius, $d_i \in \{-1, +1\}$ is rotation direction, 
+          and $\hat{\theta}_i$ is tangent vector. Spacing control: adjust tangential force $\pm 0.2$ based on distance to nearest mosher ahead.
         </p>
       </div>
 
       <div class="equation-box">
         <h4>6. Dynamic Type Conversion</h4>
         <p class="equation">
-          P(listener → mosher) = 0.1 × (1 - s_i) × a_i × (N_mosh / (N_mosh + N_listen + 1)) + β_probe
+          $P(\text{listener} \rightarrow \text{mosher}) = 0.1 \times (1 - s_i) \times a_i \times \frac{N_{\text{mosh}}}{N_{\text{mosh}} + N_{\text{listen}} + 1} + \beta_{\text{probe}}$
         </p>
         <p class="equation">
-          P(mosher → listener) = 0.05 × [(1 - E_i) + min(slams_i/10, 1) + e_i + I_isolated] / 4
+          $P(\text{mosher} \rightarrow \text{listener}) = 0.05 \times \frac{(1 - E_i) + \min(\text{slams}_i/10, 1) + e_i + I_{\text{isolated}}}{4}$
         </p>
         <p class="equation-desc">
-          where β_probe = 0.3 if probed by initiator, I_isolated = 0.3 if N_mosh &lt; 3. 
+          where $\beta_{\text{probe}} = 0.3$ if probed by initiator, $I_{\text{isolated}} = 0.3$ if $N_{\text{mosh}} < 3$. 
           Initiators (30% of moshers) actively recruit through probing bumps.
         </p>
       </div>
@@ -706,13 +712,13 @@
       <div class="equation-box">
         <h4>7. Non-Convertible Listener Behavior</h4>
         <p class="equation">
-          C_i = (1 - s_i) × a_i  [convertibility]
+          $C_i = (1 - s_i) \times a_i \quad \text{[convertibility]}$
         </p>
         <p class="equation">
-          F_flee^i = 0.15 × (1 - d_mosh/80) × (r_i - r̄_mosh) / d_mosh  if C_i &lt; 0.15
+          $\vec{F}_{\text{flee}}^i = 0.15 \times (1 - d_{\text{mosh}}/80) \times \frac{\vec{r}_i - \bar{r}_{\text{mosh}}}{d_{\text{mosh}}} \quad \text{if } C_i < 0.15$
         </p>
         <p class="equation-desc">
-          Listeners with low convertibility (C_i &lt; 0.15) exhibit enhanced avoidance: 
+          Listeners with low convertibility ($C_i < 0.15$) exhibit enhanced avoidance: 
           2.5× stronger separation from moshers and active fleeing from mosh pit center within 80 units.
         </p>
       </div>
@@ -720,10 +726,10 @@
       <div class="equation-box">
         <h4>8. Physical Barrier Constraint</h4>
         <p class="equation">
-          if y_i &lt; y_barrier: y_i ← y_barrier, v_y^i ← max(0, v_y^i)
+          $\text{if } y_i < y_{\text{barrier}}: \quad y_i \leftarrow y_{\text{barrier}}, \quad v_y^i \leftarrow \max(0, v_y^i)$
         </p>
         <p class="equation-desc">
-          Hard constraint preventing agents from entering the stage area (y_barrier = 60). 
+          Hard constraint preventing agents from entering the stage area ($y_{\text{barrier}} = 60$). 
           Vertical velocity component is clipped to prevent upward motion.
         </p>
       </div>
@@ -731,7 +737,10 @@
       <div class="equation-box">
         <h4>9. Crystalline Behavior</h4>
         <p class="equation">
-          f_friction = 0.75 if N_moshers_nearby = 0, else 0.95
+          $f_{\text{friction}} = \begin{cases} 
+          0.75 & \text{if } N_{\text{moshers}}^{\text{nearby}} = 0 \\
+          0.95 & \text{otherwise}
+          \end{cases}$
         </p>
         <p class="equation-desc">
           When no active moshers within 100 units, friction increases dramatically (0.75 vs 0.95), 
@@ -741,10 +750,10 @@
 
       <h3>Computational Notes</h3>
       <p>
-        Both models use cell-based neighbor lists with perception radius R_cell = 2r_0 (MASHer) or 
-        3 × personalSpace (MOSH) for computational efficiency. Integration uses Δt = 0.1 with velocity Verlet scheme. 
-        MOSH adds O(N) complexity per frame for satisfaction evaluation and O(N^2) worst-case for enhanced social forces, 
-        though spatial partitioning reduces practical complexity to O(N log N).
+        Both models use cell-based neighbor lists with perception radius $R_{\text{cell}} = 2r_0$ (MASHer) or 
+        $3 \times \text{personalSpace}$ (MOSH) for computational efficiency. Integration uses $\Delta t = 0.1$ with velocity Verlet scheme. 
+        MOSH adds $O(N)$ complexity per frame for satisfaction evaluation and $O(N^2)$ worst-case for enhanced social forces, 
+        though spatial partitioning reduces practical complexity to $O(N \log N)$.
       </p>
     </section>
 
@@ -953,7 +962,7 @@
           Original MASHer simulation available at: <a href="http://mattbierbaum.github.io/moshpits.js" style="color: #F0EEE6;">mattbierbaum.github.io/moshpits.js</a>
         </p>
         <p style="margin-top: 15px;">
-          This work presents MOSH (Modelling Self-Propelled Humans), an extension that builds directly on the MASHer framework with enhanced social dynamics, individual personality traits, stamina systems, and emergent behavioral patterns.
+          This work presents MOSH (Modelling Organized Self-Propelled Humans), an extension that builds directly on the MASHer framework with enhanced social dynamics, individual personality traits, stamina systems, and emergent behavioral patterns.
         </p>
       </div>
     </section>
@@ -967,7 +976,7 @@
       const BARRIER_Y = 60; // Physical barrier below stage
 
       let config = {
-        numAgents: 1200,
+        numAgents: 1800,
         stageAttraction: 0.3,
         densityAvoidance: 0.4,
         moshAttraction: 0.6,
@@ -1623,7 +1632,7 @@
         document.getElementById(id).addEventListener('input', (e) => {
           const value = parseFloat(e.target.value);
           const key = id.replace('new', '').charAt(0).toLowerCase() + id.replace('new', '').slice(1);
-          config[key] = (key === 'numAgents' || key === 'personalSpace') ? parseInt(value) : value;
+          config[key] = key === 'numAgents' || key === 'personalSpace' ? parseInt(value) : value;
           
           let displayValue = value;
           if (key === 'conversionRate') displayValue = (value * 1000).toFixed(1);
@@ -2032,6 +2041,17 @@
 
       window.addEventListener('load', init);
     })();
+
+    // Render all KaTeX equations after page load
+    document.addEventListener("DOMContentLoaded", function() {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: "$", right: "$", display: true},
+          {left: "$", right: "$", display: false}
+        ],
+        throwOnError: false
+      });
+    });
   </script>
 </body>
 </html>
